@@ -3,116 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DEPTH — биофидбек-медитация с замкнутым контуром</title>
-<meta name="description" content="DEPTH не проигрывает записи — система измеряет ваше дыхание и пульс и ведёт медитацию живьём. macOS · Windows · Android · iOS">
+<title>DEPTH — медитация, которая подстраивается под вас</title>
+<meta name="description" content="DEPTH слушает ваше сердце и дыхание и ведёт медитацию под вас — как живой наставник, а не аудиозапись. macOS · Windows · Android · iOS">
 <style>
   :root {
-    --bg: #060a14;
-    --bg2: #0b1220;
-    --cyan: #7ee8fa;
-    --indigo: #8b8cf8;
-    --text: #e8ecf4;
-    --dim: #9aa7bd;
+    --bg: #060a14; --bg2: #0b1220;
+    --cyan: #7ee8fa; --indigo: #8b8cf8;
+    --text: #e8ecf4; --dim: #9aa7bd;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    background: var(--bg);
-    color: var(--text);
+    background: var(--bg); color: var(--text);
     font-family: -apple-system, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
-    line-height: 1.6;
-    overflow-x: hidden;
+    line-height: 1.65; overflow-x: hidden;
   }
-  .glow {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  .glow { position: fixed; inset: 0; pointer-events: none; z-index: 0;
     background:
       radial-gradient(600px 400px at 20% 0%, rgba(139,140,248,.12), transparent 60%),
-      radial-gradient(700px 500px at 85% 30%, rgba(126,232,250,.08), transparent 60%);
-  }
+      radial-gradient(700px 500px at 85% 30%, rgba(126,232,250,.08), transparent 60%); }
   .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
-  /* HERO */
   .hero { text-align: center; padding: 90px 0 60px; }
-  .hero .ring {
-    width: 90px; height: 90px; margin: 0 auto 30px;
-    border-radius: 50%;
+  .hero .ring { width: 90px; height: 90px; margin: 0 auto 30px; border-radius: 50%;
     border: 2px solid var(--cyan);
     box-shadow: 0 0 40px rgba(126,232,250,.35), inset 0 0 30px rgba(126,232,250,.12);
-    animation: breathe 10s ease-in-out infinite;
-  }
+    animation: breathe 10s ease-in-out infinite; }
   @keyframes breathe {
     0%, 100% { transform: scale(0.82); opacity: .75; }
-    45%, 55% { transform: scale(1.0); opacity: 1; }
-  }
-  h1 {
-    font-size: clamp(40px, 7vw, 68px);
-    font-weight: 200; letter-spacing: .35em; text-indent: .35em;
+    45%, 55% { transform: scale(1.0); opacity: 1; } }
+  h1 { font-size: clamp(40px, 7vw, 68px); font-weight: 200; letter-spacing: .35em; text-indent: .35em;
     background: linear-gradient(120deg, var(--cyan), var(--indigo));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .tagline { font-size: clamp(17px, 2.5vw, 22px); color: var(--dim); margin-top: 18px; font-weight: 300; }
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tagline { font-size: clamp(18px, 2.6vw, 23px); color: var(--dim); margin-top: 18px; font-weight: 300; }
   .tagline b { color: var(--text); font-weight: 500; }
   .cta { margin-top: 40px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-  .btn {
-    padding: 14px 32px; border-radius: 14px; text-decoration: none; font-weight: 600; font-size: 16px;
-    transition: transform .15s ease, box-shadow .15s ease;
-  }
+  .btn { padding: 14px 32px; border-radius: 14px; text-decoration: none; font-weight: 600; font-size: 16px;
+    transition: transform .15s ease; }
   .btn:hover { transform: translateY(-2px); }
-  .btn-primary {
-    background: linear-gradient(120deg, var(--cyan), var(--indigo)); color: #060a14;
-    box-shadow: 0 8px 30px rgba(126,232,250,.25);
-  }
+  .btn-primary { background: linear-gradient(120deg, var(--cyan), var(--indigo)); color: #060a14;
+    box-shadow: 0 8px 30px rgba(126,232,250,.25); }
   .btn-ghost { border: 1px solid rgba(126,232,250,.35); color: var(--cyan); }
 
-  /* LOOP diagram */
-  .loop { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin: 30px 0 10px; }
-  .loop span {
-    padding: 10px 18px; border-radius: 999px; font-size: 14px; letter-spacing: .12em;
-    border: 1px solid rgba(139,140,248,.4); color: var(--indigo); background: rgba(139,140,248,.07);
-  }
-  .loop i { color: var(--dim); font-style: normal; }
-
-  /* SECTIONS */
-  section { padding: 70px 0 30px; }
-  h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 300; letter-spacing: .04em; margin-bottom: 14px; }
+  section { padding: 64px 0 26px; }
+  h2 { font-size: clamp(25px, 4vw, 34px); font-weight: 300; letter-spacing: .03em; margin-bottom: 14px; }
   h2 em { font-style: normal; color: var(--cyan); }
-  .sub { color: var(--dim); max-width: 640px; margin-bottom: 36px; }
+  .sub { color: var(--dim); max-width: 660px; margin-bottom: 34px; font-size: 16.5px; }
 
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-  .card {
-    background: linear-gradient(160deg, rgba(139,140,248,.08), rgba(11,18,32,.6));
-    border: 1px solid rgba(139,140,248,.16);
-    border-radius: 18px; padding: 26px;
-    transition: transform .2s ease, border-color .2s ease;
-  }
+  .card { background: linear-gradient(160deg, rgba(139,140,248,.08), rgba(11,18,32,.6));
+    border: 1px solid rgba(139,140,248,.16); border-radius: 18px; padding: 26px;
+    transition: transform .2s ease, border-color .2s ease; }
   .card:hover { transform: translateY(-4px); border-color: rgba(126,232,250,.4); }
   .card h3 { font-size: 17px; font-weight: 600; margin-bottom: 10px; color: var(--cyan); }
   .card p { font-size: 14.5px; color: var(--dim); }
   .card p b { color: var(--text); font-weight: 500; }
 
   .shots { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
-  .shots img {
-    border-radius: 22px; border: 1px solid rgba(126,232,250,.2);
-    box-shadow: 0 20px 60px rgba(0,0,0,.5);
-    max-height: 520px; max-width: min(100%, 270px);
-  }
+  .shots img { border-radius: 22px; border: 1px solid rgba(126,232,250,.2);
+    box-shadow: 0 20px 60px rgba(0,0,0,.5); max-height: 520px; max-width: min(100%, 270px); }
   .shots img.wide { max-width: min(100%, 640px); }
 
-  /* downloads */
   .dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 10px; }
-  .dl a {
-    display: block; padding: 20px; border-radius: 16px; text-decoration: none; color: var(--text);
-    background: var(--bg2); border: 1px solid rgba(139,140,248,.2);
-    transition: border-color .2s, transform .15s;
-  }
+  .dl a { display: block; padding: 20px; border-radius: 16px; text-decoration: none; color: var(--text);
+    background: var(--bg2); border: 1px solid rgba(139,140,248,.2); transition: border-color .2s, transform .15s; }
   .dl a:hover { border-color: var(--cyan); transform: translateY(-2px); }
   .dl .os { font-size: 16px; font-weight: 600; }
   .dl .meta { font-size: 13px; color: var(--dim); margin-top: 6px; }
+
+  .how { counter-reset: step; margin: 10px 0 20px; }
+  .how li { list-style: none; counter-increment: step; margin-bottom: 22px; padding-left: 56px; position: relative; color: var(--dim); font-size: 15.5px; }
+  .how li::before { content: counter(step); position: absolute; left: 0; top: 2px;
+    width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(126,232,250,.45); color: var(--cyan); font-size: 15px; }
+  .how b { color: var(--text); }
 
   .science li { margin-bottom: 12px; color: var(--dim); font-size: 15px; }
   .science b { color: var(--text); }
   .science { padding-left: 20px; }
 
-  footer { text-align: center; color: var(--dim); font-size: 13px; padding: 60px 0 40px; }
+  footer { text-align: center; color: var(--dim); font-size: 13.5px; padding: 60px 0 40px; line-height: 2; }
   footer a { color: var(--cyan); text-decoration: none; }
   .note { font-size: 13px; color: var(--dim); margin-top: 14px; }
 </style>
@@ -124,22 +93,38 @@
   <div class="hero">
     <div class="ring"></div>
     <h1>DEPTH</h1>
-    <p class="tagline">Все медитационные приложения проигрывают записи.<br>
-    <b>DEPTH измеряет вас — и ведёт живьём.</b></p>
-    <div class="loop">
-      <span>SENSE</span><i>→</i><span>UNDERSTAND</span><i>→</i><span>ADAPT</span><i>→</i><span>LEARN</span><i>⟳</i>
-    </div>
+    <p class="tagline">Обычные приложения просто включают запись — одинаковую для всех.<br>
+    <b>DEPTH слушает ваше сердце и дыхание — и ведёт медитацию под вас.</b></p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/romelo2000/DEPTH/releases">⬇ Скачать v2.0.2</a>
-      <a class="btn btn-ghost" href="https://github.com/romelo2000/DEPTH">GitHub</a>
+      <a class="btn btn-primary" href="https://github.com/romelo2000/DEPTH/releases/download/v2.0.2/DEPTH-2.0.2-android.apk">⬇ Скачать для Android</a>
+      <a class="btn btn-ghost" href="#download">Все платформы</a>
     </div>
   </div>
 
   <section>
-    <h2>Круг, который дышит <em>вашим</em> ритмом</h2>
-    <p class="sub">Первые 75 секунд нагрудный акселерометр Polar H10 измеряет ваше спонтанное дыхание.
-    Затем ведение подхватывает именно ваш темп — и плавно увлекает к резонансу, где сердце и дыхание
-    входят в когерентность. Интерфейс растворяется: остаётся только круг.</p>
+    <h2>Как это работает — <em>по-простому</em></h2>
+    <ol class="how">
+      <li><b>Надеваете нагрудный датчик Polar H10</b> — он чувствует каждый ваш вдох
+        и каждое сердцебиение. Это медицинский по точности прибор, а не игрушка.</li>
+      <li><b>Первую минуту вы просто дышите, как обычно.</b> Система в это время вас слушает:
+        узнаёт ваш естественный ритм — ни у кого он не одинаков.</li>
+      <li><b>Круг на экране начинает дышать вашим ритмом.</b> Не навязывает чужой —
+        подхватывает ваш. А потом очень медленно, незаметно уводит дыхание
+        в спокойный ритм — примерно шесть вдохов в минуту.</li>
+      <li><b>В этом ритме сердце и дыхание входят в согласие.</b> Это измеримое
+        физиологическое состояние: нервная система переключается из режима
+        «тревога» в режим «покой и восстановление».</li>
+      <li><b>Звук, голос и темп подстраиваются под вас всю сессию.</b>
+        Система следит за пульсом: если вы напряжены — мягко помогает,
+        если всё идёт хорошо — молчит и не мешает.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Что вы видите во время сессии</h2>
+    <p class="sub">Почти ничего — и это специально. Через несколько минут экран растворяется:
+    остаётся только медленно дышащий круг. Ничего не отвлекает. Глаза можно закрыть —
+    тихий звук и редкий голос продолжают вести вас.</p>
     <div class="shots">
       <img src="assets/android_session.png" alt="Сессия DEPTH — дышащий круг">
       <img src="assets/android_main.png" alt="DEPTH — главный экран">
@@ -147,79 +132,82 @@
   </section>
 
   <section>
-    <h2>Подстройка под человека, <em>а не усреднённый протокол</em></h2>
+    <h2>Чем DEPTH отличается <em>от всех остальных</em></h2>
     <div class="cards">
-      <div class="card"><h3>Измерение дыхания</h3>
-        <p>Спонтанный темп снимается акселерометром грудной клетки — прямой сигнал, не косвенный.
-        Ошибка оценки <b>0.0–0.4 вдохов/мин</b> — верифицировано численно, не на слух.</p></div>
-      <div class="card"><h3>Подхват, не диктат</h3>
-        <p>Ведение стартует от вашего ритма и увлекает к резонансным ~6 вдохам/мин —
-        не более <b>3% смены темпа за цикл</b>, без дискомфорта и гипервентиляции.</p></div>
-      <div class="card"><h3>Фазовая синхронизация</h3>
-        <p>Круг расширяется, когда вы реально вдыхаете. П-регулятор фазы с честной
-        физикой захвата: активен только при совпадении темпов в пределах <b>±8%</b>.</p></div>
-      <div class="card"><h3>Адаптация по HRV</h3>
-        <p>В исследовательском режиме алгоритм подбирает персональную частоту стимуляции
-        по ответу вашего сердечного ритма — <b>n-of-1 наука о себе</b>.</p></div>
-      <div class="card"><h3>Живой звук, не петли</h3>
-        <p>Шум синтезируется бесконечно и никогда не повторяется. Дрон — живые осцилляторы
-        с биениями, как у настоящих инструментов. Точность частот — <b>до 0.01 Гц</b>.</p></div>
-      <div class="card"><h3>Голосовое ведение</h3>
-        <p>Подсказки по тренду пульса: система молчит, когда всё хорошо,
-        и мягко корректирует при отклонениях. <b>Ненавязчивость — принцип.</b></p></div>
+      <div class="card"><h3>Не запись, а живой наставник</h3>
+        <p>Calm, Headspace и остальные проигрывают одинаковые аудио всем.
+        DEPTH <b>каждые несколько секунд измеряет ваше состояние</b> и меняет свою работу.</p></div>
+      <div class="card"><h3>Ваш ритм, а не чужой</h3>
+        <p>Система сначала измеряет, как дышите именно вы, и только потом начинает вести —
+        <b>от вашего ритма</b>, плавно, без резких команд «вдох-выдох».</p></div>
+      <div class="card"><h3>Звук рождается в моменте</h3>
+        <p>Это не зацикленная запись, которую мозг быстро «выучивает» и перестаёт слышать.
+        Звук <b>синтезируется живьём</b> и никогда не повторяется — как дыхание леса.</p></div>
+      <div class="card"><h3>Честная наука</h3>
+        <p>Мы не обещаем чудес. Часть механизмов доказана наукой, часть — на острие
+        исследований. В приложении есть <b>режим проверки на себе</b>: система измеряет,
+        что работает именно для вас.</p></div>
+      <div class="card"><h3>Ваши данные — только ваши</h3>
+        <p>Никаких аккаунтов, облаков и сбора данных. Всё работает локально на устройстве.
+        <b>Даже мы не видим ваши сессии.</b></p></div>
+      <div class="card"><h3>Не только медитация</h3>
+        <p>Режимы осознанной ходьбы, работы с тягой (отказ от курения), самогипноза
+        и ночного наблюдения за сном — <b>одна система</b>.</p></div>
     </div>
   </section>
 
   <section>
-    <h2>Одна система — <em>все устройства</em></h2>
-    <p class="sub">Звук верифицирован бит-в-бит: генерируемый сигнал математически идентичен
-    на iOS и Android. Данные — только локально, синхронизация внутри вашей сети.</p>
+    <h2>На всех ваших устройствах</h2>
+    <p class="sub">Телефон для сессий, компьютер для глубокой аналитики и наблюдения за сном.
+    Устройства синхронизируются между собой прямо в домашней сети — без интернета и облаков.</p>
     <div class="shots">
-      <img class="wide" src="assets/mac_app.png" alt="DEPTH на macOS">
+      <img class="wide" src="assets/mac_app.png" alt="DEPTH на компьютере">
     </div>
   </section>
 
-  <section>
-    <h2><em>Скачать</em> v2.0.2</h2>
+  <section id="download">
+    <h2><em>Скачать</em> — бесплатно, v2.0.2</h2>
     <div class="dl">
       <a href="https://github.com/romelo2000/DEPTH/releases/download/v2.0.2/DEPTH-2.0.2-macOS.zip">
         <div class="os">macOS ⬇</div>
-        <div class="meta">Apple Silicon, macOS 15+<br>ZIP · при первом запуске: правый клик → Открыть</div>
+        <div class="meta">Mac на Apple Silicon<br>Скачайте, распакуйте, перетащите в Программы.<br>При первом запуске: правый клик → «Открыть»</div>
       </a>
       <a href="https://github.com/romelo2000/DEPTH/releases/download/v2.0.2/DEPTH-2.0.2-windows-setup.exe">
         <div class="os">Windows ⬇</div>
-        <div class="meta">Windows 10/11 x64<br>Установщик NSIS</div>
+        <div class="meta">Windows 10 или 11<br>Скачайте и запустите установщик</div>
       </a>
       <a href="https://github.com/romelo2000/DEPTH/releases/download/v2.0.2/DEPTH-2.0.2-android.apk">
         <div class="os">Android ⬇</div>
-        <div class="meta">Android 8+<br>APK · разрешить установку из неизвестных источников</div>
+        <div class="meta">Android 8 и новее<br>Скачайте файл и откройте — телефон спросит<br>разрешение на установку, подтвердите</div>
       </a>
       <a href="https://wa.me/79219473515">
-        <div class="os">iOS</div>
-        <div class="meta">iOS 17+ · по запросу<br>напишите в WhatsApp — вышлем сборку</div>
+        <div class="os">iPhone</div>
+        <div class="meta">Пока по личному запросу —<br>напишите нам в WhatsApp,<br>вышлем сборку и поможем установить</div>
       </a>
     </div>
-    <p class="note">Для полной функциональности — датчик Polar H10. Без него работает базовое дыхательное ведение.</p>
+    <p class="note"><b>Нужен ли датчик?</b> Для полной магии — нагрудный Polar H10 (продаётся в спортивных
+    магазинах, ~9 000 ₽). Без датчика приложение тоже работает — ведёт дыхание по проверенным протоколам,
+    но без подстройки под вас.</p>
   </section>
 
   <section>
-    <h2>Научная база — <em>честная</em></h2>
+    <h2>Почему этому можно <em>доверять</em></h2>
     <ul class="science">
-      <li><b>HRV-биофидбек:</b> дыхание на резонансной частоте ~0.1 Гц максимизирует вариабельность
-        сердечного ритма (Lehrer &amp; Gevirtz, 2014).</li>
-      <li><b>Замкнутый контур:</b> phase-locking ведения к реальному дыханию эффективнее
-        фиксированных протоколов (Marentakis, 2021).</li>
-      <li><b>Осторожная позиция по энтраинменту:</b> эффект бинауральных ритмов в литературе
-        противоречив — поэтому в DEPTH встроен честный режим сравнения механизмов
-        (бинауральный / изохронный / AM / контроль) с измерением ответа именно вашей нервной системы.</li>
-      <li><b>Инженерная честность:</b> joint-stereo кодеки Bluetooth частично разрушают межушную
-        разность — изохронный ритм на беспроводных наушниках объективно надёжнее,
-        что подтверждено нашими численными тестами.</li>
+      <li><b>Медленное дыхание реально работает.</b> Дыхание в ритме около 6 вдохов в минуту —
+        научно измеримый способ успокоить нервную систему: сердце и дыхание входят в резонанс.
+        Это подтверждено десятилетиями исследований (Lehrer &amp; Gevirtz, 2014).</li>
+      <li><b>Подстройка под человека эффективнее шаблонов</b> — показано в работах
+        по адаптивному ведению дыхания (Marentakis, 2021).</li>
+      <li><b>Мы честны насчёт непроверенного.</b> Например, про «бинауральные ритмы» наука
+        спорит до сих пор. Поэтому в DEPTH есть режим, который измеряет реакцию
+        именно вашей нервной системы — и со временем показывает, что работает лично для вас.</li>
+      <li><b>Инженерия проверена числами.</b> Каждый звук и каждая частота в приложении
+        проходят объективные измерения — мы не полагаемся на «на слух вроде нормально».</li>
     </ul>
   </section>
 
   <footer>
-    DEPTH — local-first, без аккаунтов и облаков. Ваши данные принадлежат вам.<br><br>
+    Вопросы, помощь с установкой, iPhone-сборка:<br>
     <a href="mailto:matoka2026@proton.me">matoka2026@proton.me</a> ·
     <a href="https://wa.me/79219473515">WhatsApp +7 921 947-35-15</a><br>
     <a href="https://github.com/romelo2000/DEPTH">github.com/romelo2000/DEPTH</a>
