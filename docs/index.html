@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEPTH — адаптивная биофидбек-система для медитации</title>
+<meta name="description" content="Замкнутый контур биофидбека: пульс, HRV, дыхание → адаптивный звук. macOS, Windows, Android, iOS. Vanishing interface. Local-first.">
+<style>
+  :root {
+    --bg: #0a0e14;
+    --bg2: #10161f;
+    --ink: #c9d4e0;
+    --dim: #6b7a8c;
+    --accent: #5ab0ff;
+    --accent2: #7de3c3;
+    --card: #141c26;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+  }
+  .breath-circle {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 60px rgba(90,176,255,.35), inset 0 0 40px rgba(90,176,255,.15);
+    animation: breathe 10s ease-in-out infinite;
+    margin-bottom: 3rem;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(0.72); opacity: .55; }
+    50% { transform: scale(1.0); opacity: 1; }
+  }
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 4.5rem);
+    letter-spacing: .35em;
+    font-weight: 200;
+    color: #eaf2fa;
+    text-indent: .35em;
+  }
+  .tagline {
+    color: var(--dim);
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    margin-top: 1rem;
+    max-width: 620px;
+  }
+  .cta {
+    margin-top: 2.6rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn {
+    padding: .85rem 1.9rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: .95rem;
+    transition: all .25s;
+    border: 1px solid rgba(90,176,255,.4);
+  }
+  .btn-primary { background: var(--accent); color: #04121f; font-weight: 600; border-color: var(--accent); }
+  .btn-primary:hover { box-shadow: 0 0 30px rgba(90,176,255,.5); transform: translateY(-2px); }
+  .btn-ghost { color: var(--accent); }
+  .btn-ghost:hover { background: rgba(90,176,255,.1); }
+  section { max-width: 980px; margin: 0 auto; padding: 4.5rem 1.5rem 1rem; }
+  h2 {
+    font-weight: 300;
+    font-size: 1.9rem;
+    color: #eaf2fa;
+    margin-bottom: 1.6rem;
+    letter-spacing: .04em;
+  }
+  h2 .accent { color: var(--accent2); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.2rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+  .card h3 { color: var(--accent); font-weight: 500; font-size: 1.02rem; margin-bottom: .55rem; }
+  .card p { color: var(--dim); font-size: .92rem; }
+  .loop {
+    background: var(--bg2);
+    border-radius: 14px;
+    padding: 2rem;
+    font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+    font-size: .86rem;
+    color: var(--accent2);
+    white-space: pre;
+    overflow-x: auto;
+    line-height: 1.75;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .92rem; }
+  th, td { text-align: left; padding: .65rem .8rem; border-bottom: 1px solid rgba(255,255,255,.07); }
+  th { color: var(--accent); font-weight: 500; }
+  td { color: var(--ink); }
+  .note { color: var(--dim); font-size: .85rem; margin-top: .6rem; }
+  .screenshot {
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.08);
+    max-width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+  @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+  .science li { margin-bottom: .7rem; color: var(--dim); }
+  .science li strong { color: var(--ink); font-weight: 500; }
+  ul.science { padding-left: 1.3rem; }
+  footer {
+    text-align: center;
+    color: var(--dim);
+    font-size: .8rem;
+    padding: 4rem 1rem 3rem;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(125,227,195,.12);
+    color: var(--accent2);
+    border-radius: 6px;
+    padding: .1rem .55rem;
+    font-size: .78rem;
+    margin-right: .4rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="breath-circle"></div>
+  <h1>DEPTH</h1>
+  <p class="tagline">Адаптивная биофидбек-система для медитации с замкнутым контуром.
+  Система чувствует вашу физиологию — и ведёт вас. Интерфейс исчезает, остаётся только дыхание.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="https://github.com/romelo2000/DEPTH/releases">Скачать</a>
+    <a class="btn btn-ghost" href="https://github.com/romelo2000/DEPTH#readme">Документация</a>
+  </div>
+</div>
+
+<section>
+  <h2>Как это <span class="accent">работает</span></h2>
+  <div class="loop">Polar H10 / AirPods ──► пульс · RR-интервалы · акселерометр
+        │
+        ▼
+ SignalEngine ──► StateEngine ──► ProtocolEngine
+ (HRV, тренды)    (5 осей          (фазы протокола,
+                  состояния)        адаптация в реальном времени)
+        │                                   │
+        ▼                                   ▼
+              AudioEngine · BreathClock · VoiceLayer
+        │
+        ▼
+ дрон · дышащий шум · бинауральные/изохронные тона · голос · ◉</div>
+  <p class="note">Каждые несколько секунд система пересчитывает оценку состояния и корректирует воздействие. Это не проигрывание записей — это контур управления.</p>
+</section>
+
+<section>
+  <h2>Ключевые <span class="accent">возможности</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Vanishing interface</h3>
+      <p>Через 10 секунд после начала сессии интерфейс исчезает. Остаётся только круг, пульсирующий в ритм дыхания. Никаких графиков, счётчиков и отвлечений.</p>
+    </div>
+    <div class="card">
+      <h3>Дышащий звук (ARS)</h3>
+      <p>Шумовой слой модулируется дыхательной огибающей: прилив на вдохе, отлив на выдохе. Звук, похожий на дыхание, ведёт дыхание лучше абстрактных тонов.</p>
+    </div>
+    <div class="card">
+      <h3>Персональный вход</h3>
+      <p>Первые 75 секунд система измеряет ваш спонтанный темп дыхания по акселерометру Polar H10. Ведение стартует от вашего ритма и мягко увлекает к резонансу ~6 вдохов/мин.</p>
+    </div>
+    <div class="card">
+      <h3>Фазовая синхронизация</h3>
+      <p>Непрерывная фаза дыхания извлекается из движения грудной клетки. Круг расширяется когда вы реально вдыхаете — ведение подстраивается под вас, а не диктует.</p>
+    </div>
+    <div class="card">
+      <h3>Safety Engine</h3>
+      <p>Единственная система с мониторингом неблагоприятных эффектов медитации: физиологические признаки дистресса запускают автоматический протокол заземления.</p>
+    </div>
+    <div class="card">
+      <h3>Исследовательский режим n-of-1</h3>
+      <p>Методологически чистое сравнение стимулов на себе: бинауральные / изохронные / индивидуальная частота, с константным стимулом и слепым дизайном.</p>
+    </div>
+    <div class="card">
+      <h3>Ночной мониторинг</h3>
+      <p>Запись сна с Polar H10, оценка стадий с автокалибровкой по внешним данным, честный статус качества сигнала.</p>
+    </div>
+    <div class="card">
+      <h3>Local-first</h3>
+      <p>Все данные — локальные SQLite на ваших устройствах. Никакого облака, аккаунтов и аналитики. Синхронизация — напрямую по локальной сети.</p>
+    </div>
+    <div class="card">
+      <h3>Без геймификации</h3>
+      <p>Никаких streaks, scores и достижений. Медитация — не игра. Это принципиальное дизайн-решение.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Платформы и <span class="accent">скачивание</span></h2>
+  <table>
+    <tr><th>Платформа</th><th>Файл</th><th>Примечание</th></tr>
+    <tr><td>macOS (Apple Silicon)</td><td><code>DEPTH-*-macOS.zip</code></td><td>Вычислительный центр, ночной мониторинг, хранение данных</td></tr>
+    <tr><td>Windows 10/11</td><td><code>DEPTH-*-windows-portable.exe</code></td><td>Portable, установка не требуется</td></tr>
+    <tr><td>Android 8+</td><td><code>DEPTH-*-android.apk</code></td><td>Подписанный релиз, BLE Polar H10 напрямую</td></tr>
+    <tr><td>iOS</td><td><code>DEPTH-*-iOS-devonly.zip</code></td><td>Только для зарегистрированных устройств разработчика</td></tr>
+  </table>
+  <p class="note">Все файлы — на странице <a href="https://github.com/romelo2000/DEPTH/releases" style="color:var(--accent)">Releases</a>. Кроссплатформенная идентичность звука верифицирована бит-в-бит (MD5 генерируемого PCM на iOS и Android совпадает).</p>
+</section>
+
+<section>
+  <h2>Интерфейс</h2>
+  <div class="two-col">
+    <div>
+      <img class="screenshot" src="screenshots/mac_sensorlab.png" alt="DEPTH Sensor Lab — macOS">
+      <p class="note">DEPTH Sensor Lab — диагностика сенсоров и аудио-движка, macOS</p>
+    </div>
+    <div>
+      <h3 style="font-weight:300;color:#eaf2fa;margin-bottom:1rem">Что вы видите во время сессии</h3>
+      <p style="color:var(--dim)">Ничего лишнего. Тёмный экран и круг ◉, который медленно расширяется на вдохе и сжимается на выдохе. Через 10 секунд исчезают даже элементы управления.</p>
+      <p style="color:var(--dim);margin-top:1rem">Вся адаптация — под поверхностью: оценка состояния по пульсу и HRV, фазовая подстройка ведения под ваше дыхание, мониторинг безопасности, смена фаз протокола.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Научная база — и честные <span class="accent">оговорки</span></h2>
+  <ul class="science">
+    <li><strong>Подтверждено:</strong> резонансное дыхание ~6 вдохов/мин максимизирует HRV и барорефлекс (Lehrer &amp; Gevirtz; Vaschillo).</li>
+    <li><strong>Подтверждено:</strong> HRV-биофидбек подхватывает спонтанный темп и постепенно увлекает — не навязывает ритм сразу.</li>
+    <li><strong>Подтверждено:</strong> изохронные тона дают больший EEG-отклик, чем бинауральные ритмы той же частоты.</li>
+    <li><strong>Подтверждено:</strong> неблагоприятные эффекты медитации реальны — поэтому существует Safety Engine.</li>
+    <li><strong>Гипотеза:</strong> «частота Шуманна 7,83 Гц» включена как экспериментальное условие для проверки, а не как факт.</li>
+    <li><strong>Эвристика:</strong> стадии сна и 5-осевая модель состояния — исследовательские конструкты, не клинические инструменты.</li>
+  </ul>
+  <p class="note">DEPTH — research/prototype, не медицинское изделие. Не предназначен для диагностики и лечения.</p>
+</section>
+
+<section>
+  <h2>Принципы</h2>
+  <p style="color:var(--dim)">
+    <span class="badge">local-first</span>
+    <span class="badge">closed-loop</span>
+    <span class="badge">vanishing interface</span>
+    <span class="badge">no gamification</span>
+    <span class="badge">n-of-1 science</span>
+    <span class="badge">honest uncertainty</span>
+  </p>
+  <p style="color:var(--dim);margin-top:1.2rem">Система никогда не утверждает «вы в состоянии X». Она говорит: «модель оценивает вероятность по таким-то признакам с такой-то достоверностью». Неподтверждённое помечено как неподтверждённое.</p>
+</section>
+
+<footer>
+  © Roman Krivoruchko · freeware для личного некоммерческого использования · исходный код закрыт<br>
+  <a href="https://github.com/romelo2000/DEPTH" style="color:var(--accent)">github.com/romelo2000/DEPTH</a>
+</footer>
+
+</body>
+</html>
